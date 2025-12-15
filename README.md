@@ -1,8 +1,50 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Minimalist Todo App
+
+A clean, distraction-free todo list application with persistent storage in TiDB Cloud Serverless.
+
+### Features
+
+- **Create todos**: Add new tasks with a simple text input
+- **Toggle completion**: Mark tasks as complete/incomplete
+- **Delete todos**: Remove tasks you no longer need
+- **Persistent storage**: All todos are saved to TiDB Cloud and persist across sessions
+- **Minimalist UI**: Clean design with minimal colors, generous whitespace, and keyboard-friendly interaction
+
+### Usage
+
+1. Type a task in the input field and press Enter (or click outside) to create a todo
+2. Click the circle next to a todo to toggle its completion status
+3. Hover over a todo and click the × button to delete it
+4. The counter at the bottom shows how many tasks remain incomplete
+
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+Before running the app, you need to set up your environment variables:
+
+1. Create a `.env.local` file in the root directory
+2. Add your TiDB Cloud connection string:
+   ```bash
+   DATABASE_URL=mysql://[user]:[password]@[host]/[database]
+   ```
+   Get this connection string from your TiDB Cloud dashboard.
+
+### Database Setup
+
+Run the database migrations to create the todos table:
+
+```bash
+npm run migrate
+```
+
+This will execute all SQL migration files in the `migrations/` directory and set up the required database schema.
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev
@@ -14,9 +56,9 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the todo app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The page auto-updates as you edit the files. All changes are saved to the database automatically.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
