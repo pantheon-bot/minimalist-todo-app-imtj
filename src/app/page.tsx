@@ -1,6 +1,9 @@
 import { getTodos } from './actions';
 import { TodoList } from './todo-list';
 
+// Force dynamic rendering since we need database access
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
   const todos = await getTodos();
 
